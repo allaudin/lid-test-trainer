@@ -2,6 +2,10 @@
 
 A practice trainer for the Leben in Deutschland citizenship test, with German questions and English and Urdu translations. It is a static web app with no dependencies and no build step.
 
+**Use it online:** https://allaudin.github.io/lid-test-trainer/
+
+It works offline once loaded, and you can install it on your phone from the browser menu (**Add to Home screen** or **Install app**). Your progress stays on your device and isn't synced; see [Your progress is stored only on this device](#your-progress-is-stored-only-on-this-device).
+
 ## Running it
 
 The app loads its questions from `data.json`, so it has to be served over HTTP. Opening `index.html` directly from disk will not work, because browsers block that request on `file://` pages.
@@ -42,6 +46,15 @@ Once it has loaded, the app and all questions work offline. Audio clips and imag
 After regenerating clips or images, change `MEDIA_CACHE` in both `sw.js` and `app.js`. Otherwise installed copies keep the old files.
 
 After changing `app.js` or `styles.css`, raise the `?v=` number where `index.html` loads them. Otherwise, for up to 10 minutes after you publish, a browser that refreshes the page can run the new page with the old script.
+
+## Your progress is stored only on this device
+
+There are no accounts and nothing is sent to a server. Your stats, missed questions, bookmarks, exam history and settings are saved in the browser on the device you use.
+
+- **Nothing syncs.** Progress on your phone doesn't appear on your laptop, and progress in one browser doesn't appear in another browser on the same device.
+- **Clearing browser data deletes it.** Clearing site data, cookies or storage for the site, uninstalling the installed app, or using a private window removes your progress or never saves it. A browser can also delete stored data on its own when the device runs low on space.
+
+To keep a copy or move to another device, open **Settings** (Einstellungen), select **Backup & restore data** (Daten sichern & wiederherstellen), and export a file. Import that file on the other device or browser. Importing replaces the data that's already there.
 
 ## Missed questions
 
